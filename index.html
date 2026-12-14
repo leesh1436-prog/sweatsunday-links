@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sweatsunday 링크</title>
+<meta name="claude:search" content="sweatsunday 일요일 원데이 크로스핏 링크 페이지를 휴대폰 모양 틀 안에서 스크롤하며 미리 보는 화면입니다. 카카오톡 신청, 상세 내용, 프립, 소모임, 문토 버튼과 이수역·사당역 사이 약도가 있습니다.">
+<style>
+:root{color-scheme:light;--ink:#3a1510;--mute:#8a6d5d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{overflow:hidden;font:15px/1.5 system-ui,"Malgun Gothic",sans-serif;color:var(--ink);
+ background:radial-gradient(1200px 700px at 50% -10%,#fff3df,transparent 70%),#efe1cc}
+.stage{position:fixed;left:50%;top:50%;display:grid;justify-items:center;gap:14px;transform-origin:center}
+.cap{margin:0;color:var(--mute);font-size:14px;text-align:center}
+/* 휴대폰 틀 */
+.phone{position:relative;width:414px;height:868px;padding:12px;border-radius:62px;background:#17171a;
+ box-shadow:0 0 0 2px #3a3a40,0 0 0 5px #17171a,0 40px 80px rgba(70,30,10,.35),0 10px 24px rgba(70,30,10,.25)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:#2b2b30}
+.phone::before{left:-7px;top:150px;height:56px;box-shadow:0 78px 0 #2b2b30}
+.phone::after{right:-7px;top:190px;height:88px}
+.screen{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:#fbf3e4}
+.screen iframe{display:block;width:390px;height:844px;border:0;background:#fbf3e4}
+.island{position:absolute;z-index:3;left:50%;top:11px;width:116px;height:34px;margin-left:-58px;border-radius:20px;background:#000;pointer-events:none}
+.status{position:absolute;z-index:2;left:0;right:0;top:0;height:54px;padding:16px 34px 0 38px;display:flex;justify-content:space-between;align-items:flex-start;
+ font:600 16px/1 system-ui,sans-serif;color:#2a1410;pointer-events:none;background:linear-gradient(#fbf3e4e6,#fbf3e400)}
+.status .r{display:flex;gap:6px;align-items:center}
+.status svg{height:12px;width:auto;display:block}
+.home{position:absolute;z-index:3;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#2a1410;opacity:.85;pointer-events:none}
+</style>
+</head>
+<body>
+<script>
+/* 진짜 휴대폰이나 좁은 화면에서는 틀 없이 페이지를 바로 보여줘요 */
+if(Math.min(screen.width,innerWidth)<=520)location.replace('page.html');
+</script>
+<div class="stage" id="st">
+ <div class="phone">
+  <div class="screen">
+   <div class="island"></div>
+   <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="r">
+     <svg viewBox="0 0 18 12" fill="#2a1410"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+     <svg viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="#2a1410" opacity=".5"/><rect x="2" y="2" width="19" height="8" rx="2.2" fill="#2a1410"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#2a1410" opacity=".5"/></svg>
+    </span>
+   </div>
+   <iframe src="page.html" title="링크 페이지 미리보기"></iframe>
+   <div class="home"></div>
+  </div>
+ </div>
+ <p class="cap">실제 휴대폰 화면 크기(390×844)로 보여줘요. 화면 안을 위아래로 스크롤해 보세요.</p>
+</div>
+<script>
+const st=document.getElementById('st');
+function fit(){const s=Math.min(1,(innerHeight-24)/(868+56),(innerWidth-24)/440);st.style.transform="translate(-50%,-50%) scale("+s+")"}
+fit();addEventListener('resize',fit);
+</script>
+</body>
+</html>
